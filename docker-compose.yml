@@ -1,0 +1,16 @@
+services:
+  painting:
+    build: .
+    container_name: painting-management
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      APP_SECRET: ${APP_SECRET}
+      DATA_DIR: /app/data
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_NAME: ${ADMIN_NAME:-مدیر سیستم}
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
